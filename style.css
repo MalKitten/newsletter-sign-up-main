@@ -1,0 +1,293 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+@font-face {
+  font-family: "Roboto 700";
+  src: url(assets/fonts/Roboto-Bold.ttf);
+}
+
+@font-face {
+  font-family: "Roboto 400";
+  src: url(assets/fonts/Roboto-Regular.ttf);
+}
+
+:root {
+  /* Colors */
+  
+  /* Primary */
+
+  --p-clr: hsl(4, 100%, 67%);
+
+  /* Neutral */
+
+  --Blue-800: hsl(234, 29%, 20%);
+  --Blue-700: hsl(235, 18%, 26%);
+  --grey: hsl(0, 0%,58%);
+  --white: hsl(0, 0%, 100%);
+
+  /* Typography */
+
+  /* Font */
+
+  --font-family-bold: "Roboto 700",'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-family-regular: "Roboto 400",'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  /* Weights */
+
+  --font-weight-title: 700;
+  --font-weight-para: 400;
+
+  /* Corners */
+
+  --main-corners: 2rem;
+  --input-corners: .5rem;
+
+  /* Padding */
+
+  --pad: 1.6rem 1.4rem;
+
+  /* Gaps */
+
+  --y-gap: 1.6rem;
+
+  /* Inputs */
+
+  /* Size */
+
+  --input-size: 100%;
+
+}
+
+body {
+  background-color: var(--Blue-700);
+  display: grid;
+  justify-content: center;
+  align-items: end;
+  row-gap: var(--y-gap);
+}
+
+main {
+  background-color: var(--white);
+  font-family: var(--font-family-regular);
+  color: var(--Blue-800);
+}
+
+.picture {
+  inline-size: 100%;
+}
+
+.form-div {
+  padding: var(--pad);
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--y-gap);
+}
+
+header {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--y-gap);
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-family: var(--font-family-bold);
+}
+
+ul {
+  list-style-image: url(assets/images/icon-list.svg);
+  padding-inline: var(--pad);
+  display: flex;
+  flex-direction: column;
+  row-gap: .6rem;
+  line-height: 1.6rem;
+}
+
+li>span {
+  display: block;
+  transform: translate(.4rem, -.3rem);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--y-gap);
+  margin-block: 1rem;
+}
+
+input, button {
+  border-radius: var(--input-corners);
+  block-size: 3.4rem;
+  font-size: 1rem;
+  inline-size: 100%;
+}
+
+input:active,
+button:active {
+  cursor: pointer;
+}
+
+.email-box {
+  display: flex;
+  flex-direction: column;
+  row-gap: .4rem;
+}
+
+.label-and-err-box {
+  display: flex;
+  justify-content: space-between;
+  font-size: .8rem;
+  font-family: var(--font-family-bold);
+}
+
+.err {
+  color: var(--p-clr);
+}
+
+span.err {
+  display: none;
+}
+
+.err.vis {
+  display: block;
+}
+
+input {
+  padding: var(--pad);
+  border: solid 1px var(--Blue-800);
+  caret-shape: underscore;
+}
+
+input.err {
+  outline-color: var(--p-clr);
+  border-color: var(--p-clr);
+  background-color: hsl(4, 100%, 95%);
+  caret-color: var(--p-clr);
+}
+
+button {
+  background-color: var(--Blue-800);
+  color: var(--white);
+  border: none;
+}
+
+button:active {
+  background: linear-gradient(90deg, hsl(335, 100%, 67%), var(--p-clr));
+  box-shadow: 0 6px 20px var(--p-clr);
+}
+
+footer {
+  text-align: center;
+  color: var(--white);
+  padding-block: 1rem;
+  display: flex;
+  flex-direction: column;
+  row-gap: .6rem;
+}
+
+footer a {
+  color: var(--p-clr);
+}
+
+.success {
+  display: grid;
+  padding: var(--pad);
+  min-block-size: 100vh;
+  align-items: end;
+  max-inline-size: 36rem;
+}
+
+.success-msg {
+  display: grid;
+  flex-direction: column;
+  row-gap: var(--y-gap);
+}
+
+.success-msg>p {
+  line-height: 1.6rem;
+}
+
+.success button {
+  align-self: self-end;
+}
+
+.signup {
+  display: block;
+}
+
+.bold {
+  font-family: var(--font-family-bold);
+}
+
+/* Tablet layout */
+
+@media screen and (min-width: 30rem){  
+  body {
+    padding: var(--pad);
+  }
+  
+  main {
+    border-radius: var(--main-corners);
+  }
+
+  .picture{      
+    content: url("assets/images/illustration-sign-up-tablet.svg");
+  } 
+
+}
+
+/* Success card page */
+
+@media screen and (min-width: 36rem) {
+  body {
+    min-block-size: 100vh;
+  }
+
+  .success {
+    min-block-size: inherit;
+    row-gap: var(--y-gap);
+    max-inline-size: 30rem;
+    padding: 3rem;
+    align-self: end;
+  }
+
+  .success h1 {
+    font-size: 3.6rem;
+  }
+}
+
+/* Desktop layout */
+
+@media screen and (min-width: 52rem){   
+
+  .signup {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    align-items: center;
+    column-gap: 3rem;
+  }
+
+  .img-div {
+    padding: var(--pad);
+    grid-column: 2 / span 1;
+    grid-row: 1;
+    inline-size: 90%;
+  }
+
+  .picture {      
+    content: url("assets/images/illustration-sign-up-desktop.svg");
+    inline-size: 100%;
+  } 
+
+  .form-div {
+    grid-column: 1 / span 1;
+  }
+
+  .signup h1 {
+    text-align: center;
+    font-size: min(3.4rem, 5vw);
+  }
+}

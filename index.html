@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="describtion" content="Newsletter sign-up form with success and error messages and a neat layout">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="style.css">
+  <title>Frontend Mentor | Newsletter sign-up form with success message</title>
+</head>
+<body>
+  <main>
+    <div class="signup">
+      <div class="img-div">
+        <img src="assets/images/illustration-sign-up-mobile.svg" alt="" class="picture">
+      </div>
+      <div class="form-div">
+        <header>
+          <h1>Stay updated!</h1>
+          <p>Join 60,000+ product managers receiving monthly updates on:</p>
+        </header>
+        <ul>
+          <li><span>Product discovery and building what matters</span></li>
+          <li><span>Measuring to ensure updates are a success</span></li>
+          <li><span>And much more!</span></li>
+        </ul>
+        <form action="success.html" method="GET">
+          <div class="email-box">
+            <div class="label-and-err-box">
+              <label for="email">Email address</label>
+              <span class="err" id="email-err">Valid email required</span>
+            </div>
+            <input type="email" name="emali" id="email" aria-describedby="email-err" aria-live="polite" autocomplete="email" placeholder="email@company.com" required>
+          </div>
+          <button type="submit">Subscribe to monthly newsletter</button>
+        </form>
+      </div>
+    </div>
+  </main>
+  <footer class="attribution">
+    <p>Challenge by <a href="https://www.frontendmentor.io/challenges/newsletter-signup-form-with-success-message-3FC1AZbNrv">Frontend Mentor</a>. </p>
+    <p>Coded by <a href="https://github.com/MalKitten">MalKitten</a>.</p>
+  </footer>
+  <script src="dist/script.js"></script>
+</body>
+</html>
